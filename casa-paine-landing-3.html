@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Pâine Varjota — Panificação Artesanal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crust:#2B1A10;
+    --crust-2:#3A2415;
+    --flour:#F5EFDD;
+    --flour-2:#EFE6CC;
+    --butter:#E7A93E;
+    --wine:#7A2530;
+    --ink:#241509;
+    --ink-soft:#5A4632;
+    --line: rgba(245,239,221,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--flour);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  h1,h2,h3{font-family:'Instrument Serif', serif; font-weight:400; line-height:1.05;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+  :focus-visible{outline:2px solid var(--wine); outline-offset:3px;}
+
+  /* ---------- NAV / STICKY BAR ---------- */
+  .stickybar{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(43,26,16,0.92); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .stickybar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:12px; padding-bottom:12px;
+  }
+  .brand{color:var(--flour); font-family:'Instrument Serif', serif; font-size:1.3rem; letter-spacing:.02em;}
+  .status-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.03em;
+    color:var(--flour); border:1px solid var(--line); border-radius:100px;
+    padding:6px 12px 6px 10px;
+  }
+  .status-dot{width:8px; height:8px; border-radius:50%; background:#7EBF6B; flex:none;}
+  .status-dot.closed{background:#C1543E;}
+  .nav-cta{
+    background:var(--butter); color:var(--ink); font-weight:700; font-size:.85rem;
+    padding:9px 18px; border-radius:100px; white-space:nowrap;
+  }
+  .nav-inner-right{display:flex; align-items:center; gap:14px;}
+  @media(max-width:640px){ .status-pill span.long{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(231,169,62,0.18), transparent 55%),
+      var(--crust);
+    color:var(--flour);
+    padding:132px 0 96px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:auto -10% -30% -10%;
+    height:60%;
+    background:radial-gradient(ellipse at center, rgba(122,37,48,0.35), transparent 70%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:.75rem; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--butter); margin-bottom:22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--butter);}
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4.4rem);
+    max-width:16ch;
+    margin-bottom:24px;
+    opacity:0; transform:translateY(18px);
+    animation:rise .9s ease forwards .1s;
+  }
+  .hero h1 em{color:var(--butter); font-style:italic;}
+  .hero p.lede{
+    font-size:1.1rem; color:var(--flour-2); max-width:46ch; margin-bottom:36px;
+    opacity:0; transform:translateY(18px);
+    animation:rise .9s ease forwards .3s;
+  }
+  @keyframes rise{ to{opacity:1; transform:translateY(0);} }
+  .hero-ctas{
+    display:flex; flex-wrap:wrap; gap:14px; align-items:center;
+    opacity:0; transform:translateY(18px);
+    animation:rise .9s ease forwards .5s;
+  }
+  .btn-primary{
+    background:var(--butter); color:var(--ink); font-weight:700;
+    padding:15px 28px; border-radius:100px; font-size:.98rem;
+    box-shadow:0 10px 30px -12px rgba(231,169,62,0.5);
+    transition:transform .2s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid var(--line); color:var(--flour);
+    padding:14px 24px; border-radius:100px; font-size:.98rem;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .btn-ghost:hover{border-color:var(--butter); background:rgba(231,169,62,0.08);}
+  .rating-row{
+    display:flex; align-items:center; gap:12px; margin-top:44px;
+    opacity:0; animation:rise .9s ease forwards .7s; transform:translateY(18px);
+    color:var(--flour-2); font-size:.92rem;
+  }
+  .stars{color:var(--butter); letter-spacing:2px; font-size:1rem;}
+
+  @media(prefers-reduced-motion: reduce){
+    .hero h1, .hero p.lede, .hero-ctas, .rating-row{animation:none; opacity:1; transform:none;}
+  }
+
+  /* ---------- SIGNATURE: TIMELINE ---------- */
+  .timeline-section{background:var(--crust-2); color:var(--flour); padding:76px 0 88px;}
+  .section-head{max-width:56ch; margin-bottom:52px;}
+  .section-head .eyebrow{color:var(--butter);}
+  .section-head h2{font-size:clamp(1.8rem, 3.4vw, 2.6rem);}
+  .timeline{position:relative; padding-top:8px;}
+  .timeline-track{
+    position:relative; height:3px; background:var(--line); border-radius:3px; margin:60px 0 0;
+  }
+  .timeline-fill{
+    position:absolute; top:0; left:0; height:100%; background:var(--butter); border-radius:3px;
+    width:0%; transition:width 1.2s ease;
+  }
+  .timeline-now{
+    position:absolute; top:50%; transform:translate(-50%,-50%);
+    width:14px; height:14px; border-radius:50%;
+    background:var(--flour); border:3px solid var(--wine);
+    left:0%; transition:left 1.2s ease;
+  }
+  .timeline-stops{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:26px;
+  }
+  .stop{position:relative; padding-top:22px;}
+  .stop::before{
+    content:""; position:absolute; top:0; left:0;
+    width:9px; height:9px; border-radius:50%; background:var(--flour-2);
+  }
+  .stop .time{font-family:'IBM Plex Mono', monospace; font-size:.78rem; color:var(--butter); display:block; margin-bottom:6px;}
+  .stop .label{font-size:.92rem; color:var(--flour-2); max-width:16ch;}
+  @media(max-width:800px){
+    .timeline-stops{grid-template-columns:repeat(2,1fr); row-gap:26px;}
+  }
+
+  /* ---------- REASONS / SOCIAL PROOF ---------- */
+  .reasons{padding:88px 0;}
+  .reasons .section-head{color:var(--ink);}
+  .reasons .section-head .eyebrow{color:var(--wine);}
+  .reason-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--ink); border:1px solid var(--ink);
+  }
+  .reason-card{
+    background:var(--flour); padding:32px 26px 30px;
+  }
+  .reason-card .num{font-family:'IBM Plex Mono', monospace; font-size:.75rem; color:var(--wine); display:block; margin-bottom:16px;}
+  .reason-card h3{font-size:1.5rem; margin-bottom:10px;}
+  .reason-card p{color:var(--ink-soft); font-size:.94rem;}
+  @media(max-width:760px){ .reason-grid{grid-template-columns:1fr;} }
+
+  /* ---------- MENU HIGHLIGHTS ---------- */
+  .menu{background:var(--flour-2); padding:88px 0; scroll-margin-top:64px;}
+  .menu-list{border-top:1px solid var(--ink-soft);}
+  .menu-item{
+    display:flex; justify-content:space-between; align-items:baseline; gap:20px;
+    padding:22px 0; border-bottom:1px solid rgba(36,21,9,0.15);
+  }
+  .menu-item h4{font-family:'Instrument Serif', serif; font-size:1.4rem; font-weight:400;}
+  .menu-item .tag{font-family:'IBM Plex Mono', monospace; font-size:.7rem; color:var(--wine); text-transform:uppercase; letter-spacing:.06em; display:block; margin-top:4px;}
+  .menu-item .desc{color:var(--ink-soft); font-size:.92rem; max-width:38ch; text-align:right;}
+  @media(max-width:640px){
+    .menu-item{flex-direction:column; gap:6px;}
+    .menu-item .desc{text-align:left;}
+  }
+
+  /* ---------- LOCATION ---------- */
+  .location{background:var(--crust); color:var(--flour); padding:88px 0;}
+  .loc-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start;}
+  .loc-info .eyebrow{color:var(--butter);}
+  .loc-info h2{font-size:clamp(1.8rem,3.4vw,2.6rem); margin-bottom:22px;}
+  .loc-detail{display:flex; gap:14px; padding:16px 0; border-top:1px solid var(--line);}
+  .loc-detail:last-of-type{border-bottom:1px solid var(--line);}
+  .loc-detail .k{font-family:'IBM Plex Mono', monospace; font-size:.72rem; color:var(--butter); text-transform:uppercase; letter-spacing:.06em; width:90px; flex:none; padding-top:2px;}
+  .loc-detail .v{color:var(--flour-2); font-size:.96rem;}
+  .loc-detail .v a{color:var(--flour); border-bottom:1px solid var(--butter);}
+  .map-embed{border-radius:14px; overflow:hidden; border:1px solid var(--line); aspect-ratio:4/3.4;}
+  .map-embed iframe{width:100%; height:100%; border:0; filter:sepia(8%) saturate(92%);}
+  @media(max-width:800px){ .loc-grid{grid-template-columns:1fr;} }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{background:var(--wine); color:var(--flour); padding:80px 0; text-align:center;}
+  .final-cta h2{font-size:clamp(2rem,5vw,3.2rem); max-width:18ch; margin:0 auto 18px;}
+  .final-cta p{color:rgba(245,239,221,0.85); max-width:44ch; margin:0 auto 34px;}
+  .final-cta .btn-primary{margin:0 auto;}
+  .cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .final-cta .btn-ghost{border-color:rgba(245,239,221,0.35);}
+
+  footer{background:var(--crust); color:var(--flour-2); padding:32px 0; font-size:.82rem;}
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="stickybar">
+  <div class="wrap">
+    <div class="brand">Casa Pâine</div>
+    <div class="nav-inner-right">
+      <span class="status-pill" id="statusPill">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">verificando…</span>
+      </span>
+      <a class="nav-cta" href="tel:+5585996008012">Ligar agora</a>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Varjota, Fortaleza</div>
+    <h1>O pão pelo qual vale a pena <em>atravessar a cidade.</em></h1>
+    <p class="lede">Croissants amanhados na hora, baguete de fermentação longa e o brunch mais concorrido de Fortaleza. Clientes contam que dirigem horas só para levar essa massa pra casa.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="https://www.google.com/maps/search/?api=1&query=Casa+P%C3%A2ine+Varjota&query_place_id=ChIJ-0uRtnhIxwcRR33CZwryEcU" target="_blank" rel="noopener">Como chegar</a>
+      <a class="btn-ghost" href="#cardapio">Ver destaques do cardápio</a>
+    </div>
+    <div class="rating-row">
+      <span class="stars">★★★★★</span>
+      <span><strong class="mono">4,7</strong> de média · mais de 1.900 avaliações no Google</span>
+    </div>
+  </div>
+</section>
+
+<section class="timeline-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Como funciona o dia aqui</div>
+      <h2>Da fermentação ao balcão, tudo no mesmo dia.</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-track">
+        <div class="timeline-fill" id="timelineFill"></div>
+        <div class="timeline-now" id="timelineNow"></div>
+      </div>
+      <div class="timeline-stops">
+        <div class="stop"><span class="time">05h00</span><span class="label">Fermentação longa da massa madre</span></div>
+        <div class="stop"><span class="time">06h30</span><span class="label">Primeira fornada de croissants</span></div>
+        <div class="stop"><span class="time">07h30</span><span class="label">Abertura da loja</span></div>
+        <div class="stop"><span class="time">12h00</span><span class="label">Pico do brunch</span></div>
+        <div class="stop"><span class="time">19h30</span><span class="label">Fechamento (dom. 12h30)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reasons">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Por que sempre tem fila</div>
+      <h2>Não é só pão. É o motivo de gente vir de longe.</h2>
+    </div>
+    <div class="reason-grid reveal">
+      <div class="reason-card">
+        <span class="num">01</span>
+        <h3>Croissants de verdade</h3>
+        <p>Amanteigados por fora, folhados por dentro — nas versões salgadas e doces, sempre feitos na casa.</p>
+      </div>
+      <div class="reason-card">
+        <span class="num">02</span>
+        <h3>Baguete francesa</h3>
+        <p>Casca crocante, miolo aerado. O tipo de pão que faz cliente dirigir horas só pra comprar.</p>
+      </div>
+      <div class="reason-card">
+        <span class="num">03</span>
+        <h3>O brunch da cidade</h3>
+        <p>Ambiente reformado, cardápio farto e o horário mais concorrido da casa — chegue cedo aos fins de semana.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="cardapio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Destaques</div>
+      <h2>O que pedir na primeira visita</h2>
+    </div>
+    <div class="menu-list reveal">
+      <div class="menu-item">
+        <div><h4>Croissant de carne de sol</h4><span class="tag">salgado · mais pedido</span></div>
+        <div class="desc">Croissant crocante recheado com carne de sol cremosa com molho bechamel e cebola, e queijo coalho</div>
+      </div>
+      <div class="menu-item">
+        <div><h4>Croissant Morango com Nutella</h4><span class="tag">doce</span></div>
+        <div class="desc">O clássico, para quem prefere começar o dia mais docemente</div>
+      </div>
+      <div class="menu-item">
+        <div><h4>Baguete francesa</h4><span class="tag">pão do dia</span></div>
+        <div class="desc">Fermentação longa, casca crocante — leve para casa ainda quente</div>
+      </div>
+      <div class="menu-item">
+        <div><h4>Vitrine da casa</h4><span class="tag">entrada</span></div>
+        <div class="desc">Pastel de nata, mini pão de coco recheado, moelleux e folhado de maçã caramelizada</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="location">
+  <div class="wrap loc-grid">
+    <div class="loc-info reveal">
+      <div class="eyebrow">Visite a loja</div>
+      <h2>Fica na Varjota, vale o desvio de rota</h2>
+      <div class="loc-detail">
+        <span class="k">Endereço</span>
+        <span class="v">R. Castro Monte, 899 — Varjota, Fortaleza - CE, 60230-175</span>
+      </div>
+      <div class="loc-detail">
+        <span class="k">Telefone</span>
+        <span class="v"><a href="tel:+5585996008012">(85) 99600-8012</a></span>
+      </div>
+      <div class="loc-detail">
+        <span class="k">Horário</span>
+        <span class="v">Ter–Sáb: 7h30–19h30 · Dom: 7h30–12h30 · Seg: fechado</span>
+      </div>
+      <div class="hero-ctas" style="margin-top:28px;">
+        <a class="btn-primary" href="https://www.google.com/maps/search/?api=1&query=Casa+P%C3%A2ine+Varjota&query_place_id=ChIJ-0uRtnhIxwcRR33CZwryEcU" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      </div>
+    </div>
+    <div class="map-embed reveal">
+      <iframe loading="lazy" src="https://maps.google.com/maps?q=Casa%20P%C3%A2ine%20Varjota%2C%20R.%20Castro%20Monte%2C%20899%2C%20Fortaleza&t=&z=15&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <h2>O pão sai do forno. A fila também.</h2>
+    <p>Chegue cedo, principalmente nos fins de semana — o brunch enche rápido.</p>
+    <div class="cta-row">
+      <a class="btn-primary" href="tel:+5585996008012">Ligar e reservar</a>
+      <a class="btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Casa+P%C3%A2ine+Varjota&query_place_id=ChIJ-0uRtnhIxwcRR33CZwryEcU" target="_blank" rel="noopener">Ver rota</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Casa Pâine Varjota — Panificação Artesanal</span>
+    <span>R. Castro Monte, 899, Varjota, Fortaleza - CE</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // Open/closed status + timeline position based on real hours
+  function updateStatus(){
+    const now = new Date();
+    const day = now.getDay(); // 0 Sun ... 6 Sat
+    const minutes = now.getHours()*60 + now.getMinutes();
+    const openMin = 7*60+30;
+    let closeMin = 19*60+30;
+    let isOpenDay = true;
+    if(day === 1){ isOpenDay = false; } // Monday closed
+    if(day === 0){ closeMin = 12*60+30; } // Sunday shorter
+
+    const isOpen = isOpenDay && minutes >= openMin && minutes < closeMin;
+    const dot = document.getElementById('statusDot');
+    const text = document.getElementById('statusText');
+    if(isOpen){
+      dot.classList.remove('closed');
+      const hoursLeft = ((closeMin-minutes)/60).toFixed(1);
+      text.innerHTML = 'Aberto agora <span class="long">· fecha em ' + hoursLeft + 'h</span>';
+    } else {
+      dot.classList.add('closed');
+      text.textContent = 'Fechado agora';
+    }
+
+    // Timeline: map 05:00–19:30 window to 0–100%
+    const dayStart = 5*60, dayEnd = 19*60+30;
+    let pct = ((minutes - dayStart) / (dayEnd - dayStart)) * 100;
+    pct = Math.max(0, Math.min(100, pct));
+    document.getElementById('timelineFill').style.width = pct + '%';
+    document.getElementById('timelineNow').style.left = pct + '%';
+  }
+  updateStatus();
+  setInterval(updateStatus, 60000);
+</script>
+
+</body>
+</html>
